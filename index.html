@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8eeee">
+  <title>Amapola Beauty Nails</title>
+  <meta name="description" content="Reserva tu hora en Amapola Beauty Nails. Florece, luce y brilla.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="logo">🌺</div>
+    <h1>AMAPOLA</h1>
+    <p class="subtitulo">BEAUTY NAILS</p>
+    <span class="eslogan">Florece, luce y brilla</span>
+  </header>
+
+  <main>
+    <section class="bienvenida">
+      <h2>Un momento para ti</h2>
+      <p>Realza tu belleza y disfruta de un momento especial.</p>
+      <a href="#reservar" class="boton">RESERVAR MI HORA</a>
+    </section>
+
+    <section class="servicios" id="servicios">
+      <h2>Nuestros servicios</h2>
+      <p class="introduccion">Elige tu servicio favorito</p>
+      <div id="lista-servicios">
+        <p>Cargando servicios...</p>
+      </div>
+    </section>
+
+    <section class="reserva" id="reservar">
+      <h2>Reserva tu hora</h2>
+      <p>Completa tus datos para solicitar una reserva.</p>
+
+      <form id="form-reserva">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text" required>
+
+        <label for="telefono">WhatsApp</label>
+        <input id="telefono" name="telefono" type="tel" required>
+
+        <label for="servicio">Servicio</label>
+        <select id="servicio" name="servicio" required>
+          <option value="">Selecciona un servicio</option>
+        </select>
+
+        <label for="fecha">Fecha</label>
+        <input id="fecha" name="fecha" type="date" required>
+
+        <label for="hora">Hora disponible</label>
+        <select id="hora" name="hora" required>
+          <option value="">Selecciona primero una fecha</option>
+        </select>
+
+        <button type="submit" class="boton">SOLICITAR RESERVA</button>
+      </form>
+
+      <p id="mensaje" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>🌺 AMAPOLA BEAUTY NAILS</p>
+    <p>Florece, luce y brilla</p>
+    <p>Reservas y consultas por WhatsApp</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
