@@ -1,0 +1,118 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --rosa: #d9a3aa;
+  --rosa-oscuro: #a96775;
+  --crema: #fffaf6;
+  --vino: #754653;
+  --texto: #514047;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--texto);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  background: #f5e5e4;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--vino);
+}
+
+h1 {
+  font-size: clamp(30px, 6vw, 48px);
+  margin: 8px 0;
+}
+
+header p {
+  color: var(--rosa-oscuro);
+  letter-spacing: 2px;
+}
+
+main {
+  width: min(92%, 850px);
+  margin: 35px auto;
+}
+
+section {
+  background: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(117, 70, 83, 0.08);
+}
+
+label {
+  display: block;
+  margin: 15px 0 6px;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5c9cc;
+  border-radius: 10px;
+  background: #fffdfc;
+  color: var(--texto);
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--rosa);
+  border-color: var(--rosa-oscuro);
+}
+
+button, .boton {
+  display: inline-block;
+  background: var(--rosa-oscuro);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 24px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover, .boton:hover {
+  background: var(--vino);
+}
+
+footer {
+  background: #f5e5e4;
+  color: var(--vino);
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 40px;
+}
+
+#mensaje {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  main {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  section {
+    padding: 20px;
+  }
+}
