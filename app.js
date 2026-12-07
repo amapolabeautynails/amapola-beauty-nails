@@ -1,5 +1,5 @@
-const SUPABASE_URL = "PEGA_AQUI_TU_API_URL";
-const SUPABASE_KEY = "PEGA_AQUI_TU_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://cxpdshvadmndbahvimpd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_epu924EgByQjeBqI-t5lBw_eJwHrqd1"
 
 const servicios = [
   { nombre: "Manicure permanente", precio: 15000, minutos: 90 },
