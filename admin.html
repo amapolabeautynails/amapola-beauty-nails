@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8eeee">
+  <title>Administración | Amapola Beauty Nails</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fbf3f2;
+      color: #60434b;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .panel {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 24px;
+      border-radius: 20px;
+      box-shadow: 0 5px 25px #00000012;
+      text-align: center;
+    }
+    h1 { color: #a94f6c; margin-bottom: 8px; }
+    p { color: #806b70; }
+    label {
+      display: block;
+      text-align: left;
+      margin: 18px 0 7px;
+    }
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d9b5bf;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 25px;
+      background: #b75c78;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .nota { font-size: 13px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>🌺 AMAPOLA</h1>
+    <h2>Administración</h2>
+    <p>Panel privado de Amapola Beauty Nails</p>
+
+    <form id="login-admin">
+      <label for="correo">Correo de administradora</label>
+      <input id="correo" type="email" required
+             placeholder="Tu correo electrónico">
+
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" required
+             placeholder="Tu contraseña">
+
+      <button type="submit">INGRESAR</button>
+    </form>
+
+    <p class="nota">Acceso exclusivo para la administradora.</p>
+  </main>
+</body>
+</html>
