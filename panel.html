@@ -94,6 +94,53 @@
         window.location.href = "/admin.html";
       }
     });
+    async function cargarReservas() {
+  const lista = document.getElementById("lista-reservas");
+
+  lista.textContent = "Cargando reservas...";
+
+  const { data, error } = await cliente.rpc("admin_list_bookings");
+
+  if (error) {
+    lista.textContent = "No se pudieron cargar las reservas.";
+    console.error(error);
+    return;
+  }
+
+  lista.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    lista.textContent = "Todavía no hay reservas registradas.";
+    return;
+  }
+
+  data.forEach((reserva) => {
+    const tarjeta = document.createElement("div");
+
+    tarjeta.style.padding = "12px";
+    tarjeta.style.marginTop = "10px";
+    tarjeta.style.borderBottom = "1px solid #eadde3";
+
+    const nombre = document.createElement("strong");
+    nombre.textContent = reserva.customer_name;
+
+    const detalle = document.createElement("p");
+    detalle.textContent =
+      reserva.service + " | " +
+      reserva.booking_date + " | " +
+      String(reserva.booking_time).slice(0, 5);
+
+    const telefono = document.createElement("p");
+    telefono.textContent = "Teléfono: " + reserva.customer_phone;
+
+    const estado = document.createElement("p");
+    estado.textContent = "Estado: " + reserva.status;
+
+    tarjeta.append(nombre, detalle, telefono, estado);
+    lista.appendChild(tarjeta);
+  });
+}
+    cargarReservas();
   </script>
 </body>
 </html>
