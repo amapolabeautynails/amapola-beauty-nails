@@ -102,10 +102,10 @@
   const { data, error } = await cliente.rpc("admin_list_bookings");
 
   if (error) {
-    lista.textContent = "No se pudieron cargar las reservas.";
-    console.error(error);
-    return;
-  }
+  lista.textContent = "Error: " + error.message;
+  console.error(error);
+  return;
+}  }
 
   lista.innerHTML = "";
 
