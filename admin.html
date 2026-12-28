@@ -77,5 +77,35 @@
     <p class="nota">Acceso exclusivo para la administradora.</p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const SUPABASE_URL = "https://cxpdshvadmndbahvimpd.supabase.co";
+const SUPABASE_KEY = "AQUI_FALTA_TU_CLAVE_PUBLICABLE";
+
+const cliente = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+document.getElementById("login-admin").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const mensaje = document.getElementById("mensaje-login");
+  const boton = e.target.querySelector("button");
+
+  mensaje.textContent = "Verificando acceso...";
+  boton.disabled = true;
+
+  const { error } = await cliente.auth.signInWithPassword({
+    email: document.getElementById("correo").value,
+    password: document.getElementById("clave").value
+  });
+
+  boton.disabled = false;
+
+  if (error) {
+    mensaje.textContent = "No se pudo ingresar. Revisa tus datos.";
+  } else {
+    mensaje.textContent = "Acceso autorizado.";
+    window.location.href = "/panel.html";
+  }
+});
+</script>
 </body>
 </html>
