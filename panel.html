@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel | Amapola Beauty Nails</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #fbf3f2;
+      color: #60434b;
+    }
+    header {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      text-align: center;
+    }
+    h1 { color: #9b5368; }
+    main {
+      max-width: 900px;
+      margin: auto;
+    }
+    .tarjeta {
+      background: white;
+      padding: 24px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+    h2 { color: #9b5368; }
+    button {
+      background: #9b5368;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .nota { color: #806b72; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌺 AMAPOLA BEAUTY NAILS</h1>
+    <p>Panel de administración</p>
+  </header>
+
+  <main>
+    <section class="tarjeta">
+      <h2>Bienvenida, administradora</h2>
+      <p>Desde aquí podrás gestionar tu negocio.</p>
+      <p class="nota">Panel inicial en construcción.</p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Reservas</h2>
+      <p>Próximamente podrás revisar y administrar las reservas.</p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Servicios</h2>
+      <p>Gestión de servicios y precios.</p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Ingresos</h2>
+      <p>Control de pagos y estadísticas.</p>
+    </section>
+
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://cxpdshvadmndbahvimpd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_epu924EgByQjeBqI-t5IBw_eJwHrqd1";
+
+    const cliente = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    async function cerrarSesion() {
+      await cliente.auth.signOut();
+      window.location.href = "/admin.html";
+    }
+
+    cliente.auth.getSession().then(({ data }) => {
+      if (!data.session) {
+        window.location.href = "/admin.html";
+      }
+    });
+  </script>
+</body>
+</html>
