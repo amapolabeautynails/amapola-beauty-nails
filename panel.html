@@ -222,6 +222,64 @@ reprogramar.onclick = async () => {
 
 tarjeta.appendChild(reprogramar);
     tarjeta.appendChild(cancelar);
+      const pagar = document.createElement("button");
+pagar.textContent = "Registrar pago";
+pagar.style.backgroundColor = "#8f5268";
+pagar.style.color = "white";
+pagar.style.padding = "10px 15px";
+pagar.style.border = "none";
+pagar.style.borderRadius = "8px";
+pagar.style.cursor = "pointer";
+pagar.style.marginLeft = "8px";
+
+pagar.onclick = async () => {
+    const montoTexto = prompt(
+        "Ingresa el monto recibido en pesos:",
+        String(reserva.price_clp - reserva.amount_paid)
+    );
+
+    if (montoTexto === null) return;
+
+    const monto = Number(montoTexto);
+
+    if (!Number.isInteger(monto) || monto <= 0 || monto > reserva.price_clp) {
+        alert("Ingresa un monto válido que no supere el precio del servicio.");
+        return;
+    }
+
+    const metodo = prompt(
+        "Escribe el medio de pago:\nEfectivo\nTransferencia bancaria"
+    );
+
+    if (metodo !== "Efectivo" && metodo !== "Transferencia bancaria") {
+        alert("Medio de pago no válido.");
+        return;
+    }
+
+    const { data, error } = await cliente.rpc(
+        "admin_register_payment",
+        {
+            p_booking_id: reserva.id,
+            p_payment_method: metodo,
+            p_amount_paid: monto
+        }
+    );
+
+    if (error) {
+        alert("No se pudo registrar el pago: " + error.message);
+        return;
+    }
+
+    if (data !== true) {
+        alert("No se pudo confirmar el registro del pago.");
+        return;
+    }
+
+    alert("Pago registrado correctamente.");
+    cargarReservas();
+};
+
+tarjeta.appendChild(pagar);
 }
     tarjeta.append(nombre, detalle, telefono, estado);
     lista.appendChild(tarjeta);
