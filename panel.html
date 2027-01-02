@@ -136,6 +136,52 @@
     const estado = document.createElement("p");
     estado.textContent = "Estado: " + reserva.status;
 
+    if (reserva.status === "confirmed") {
+    const cancelar = document.createElement("button");
+
+    cancelar.textContent = "Cancelar reserva";
+    cancelar.style.backgroundColor = "#a94442";
+    cancelar.style.color = "white";
+    cancelar.style.padding = "10px 15px";
+    cancelar.style.border = "none";
+    cancelar.style.borderRadius = "8px";
+    cancelar.style.cursor = "pointer";
+
+    cancelar.onclick = async () => {
+        const confirmar = window.confirm(
+            "¿Estás segura de que deseas cancelar esta reserva?"
+        );
+
+        if (!confirmar) return;
+
+        cancelar.disabled = true;
+        cancelar.textContent = "Cancelando...";
+
+        const { data, error } = await cliente.rpc(
+            "admin_cancel_booking",
+            { booking_id: reserva.id }
+        );
+
+        if (error) {
+            alert("No se pudo cancelar: " + error.message);
+            cancelar.disabled = false;
+            cancelar.textContent = "Cancelar reserva";
+            return;
+        }
+
+        if (data !== true) {
+            alert("La reserva no pudo cancelarse. Actualiza el panel.");
+            cancelar.disabled = false;
+            cancelar.textContent = "Cancelar reserva";
+            return;
+        }
+
+        alert("Reserva cancelada correctamente.");
+        cargarReservas();
+    };
+
+    tarjeta.appendChild(cancelar);
+}
     tarjeta.append(nombre, detalle, telefono, estado);
     lista.appendChild(tarjeta);
   });
