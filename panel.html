@@ -180,6 +180,47 @@
         cargarReservas();
     };
 
+      const reprogramar = document.createElement("button");
+reprogramar.textContent = "Reprogramar reserva";
+reprogramar.style.backgroundColor = "#8f5268";
+reprogramar.style.color = "white";
+reprogramar.style.padding = "10px 15px";
+reprogramar.style.border = "none";
+reprogramar.style.borderRadius = "8px";
+reprogramar.style.cursor = "pointer";
+reprogramar.style.marginLeft = "8px";
+
+reprogramar.onclick = async () => {
+    const nuevaFecha = prompt("Ingresa la nueva fecha (AAAA-MM-DD):");
+    if (!nuevaFecha) return;
+
+    const nuevaHora = prompt("Ingresa la nueva hora (HH:MM):");
+    if (!nuevaHora) return;
+
+    const { data, error } = await cliente.rpc(
+        "admin_reschedule_booking",
+        {
+            booking_id: reserva.id,
+            new_date: nuevaFecha,
+            new_time: nuevaHora
+        }
+    );
+
+    if (error) {
+        alert("No se pudo reprogramar: " + error.message);
+        return;
+    }
+
+    if (data !== true) {
+        alert("No se pudo reprogramar la reserva.");
+        return;
+    }
+
+    alert("Reserva reprogramada correctamente.");
+    cargarReservas();
+};
+
+tarjeta.appendChild(reprogramar);
     tarjeta.appendChild(cancelar);
 }
     tarjeta.append(nombre, detalle, telefono, estado);
